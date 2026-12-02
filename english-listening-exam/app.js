@@ -13,8 +13,8 @@ const roomSeed=[
  {grade:'國八',name:'804班',building:'立志樓',floor:'3F',students:32,type:'main'},
  {grade:'國八',name:'805班',building:'立志樓',floor:'3F',students:32,type:'main'},
  {grade:'國八',name:'806班',building:'立志樓',floor:'3F',students:33,type:'support'},
- {grade:'國九',name:'901班',building:'立志樓',floor:'2F',students:24,type:'info'},
- {grade:'國九',name:'902班',building:'立志樓',floor:'2F',students:32,type:'info'},
+ {grade:'國九',name:'901班',building:'立志樓',floor:'2F',students:24,type:'support'},
+ {grade:'國九',name:'902班',building:'立志樓',floor:'2F',students:32,type:'main',session:'第二次'},
  {grade:'國九',name:'903班',building:'立志樓',floor:'2F',students:31,type:'info'},
  {grade:'國九',name:'904班',building:'立志樓',floor:'2F',students:30,type:'info'},
  {grade:'國九',name:'905班',building:'立志樓',floor:'2F',students:32,type:'info'},
@@ -32,17 +32,17 @@ const roomSeed=[
  {grade:'高一',name:'111班',building:'立志樓',floor:'4F',students:36,type:'main'},
  {grade:'高一',name:'112班',building:'立志樓',floor:'4F',students:34,type:'main'},
  {grade:'高一',name:'113班',building:'立志樓',floor:'4F',students:28,type:'support'},
- {grade:'高二',name:'201班',building:'向陽樓',floor:'4F',students:28,type:'main'},
- {grade:'高二',name:'202班',building:'向陽樓',floor:'4F',students:41,type:'main'},
- {grade:'高二',name:'203班',building:'向陽樓',floor:'4F',students:41,type:'main'},
- {grade:'高二',name:'204班',building:'向陽樓',floor:'4F',students:22,type:'main'},
- {grade:'高二',name:'205班',building:'向陽樓',floor:'2F',students:25,type:'support'},
- {grade:'高二',name:'206班',building:'向陽樓',floor:'4F',students:44,type:'support'},
- {grade:'高二',name:'207班',building:'向陽樓',floor:'3F',students:44,type:'main'},
- {grade:'高二',name:'208班',building:'向陽樓',floor:'3F',students:44,type:'main'},
- {grade:'高二',name:'209班',building:'向陽樓',floor:'3F',students:34,type:'main'},
- {grade:'高二',name:'210班',building:'向陽樓',floor:'3F',students:34,type:'main'},
- {grade:'高二',name:'211班',building:'向陽樓',floor:'3F',students:34,type:'main'},
+ {grade:'高二',name:'201班',building:'向陽樓',floor:'4F',students:28,type:'info'},
+ {grade:'高二',name:'202班',building:'向陽樓',floor:'4F',students:41,type:'info'},
+ {grade:'高二',name:'203班',building:'向陽樓',floor:'4F',students:41,type:'info'},
+ {grade:'高二',name:'204班',building:'向陽樓',floor:'4F',students:22,type:'info'},
+ {grade:'高二',name:'205班',building:'向陽樓',floor:'2F',students:25,type:'reserve'},
+ {grade:'高二',name:'206班',building:'向陽樓',floor:'4F',students:44,type:'info'},
+ {grade:'高二',name:'207班',building:'向陽樓',floor:'3F',students:44,type:'info'},
+ {grade:'高二',name:'208班',building:'向陽樓',floor:'3F',students:44,type:'info'},
+ {grade:'高二',name:'209班',building:'向陽樓',floor:'3F',students:34,type:'info'},
+ {grade:'高二',name:'210班',building:'向陽樓',floor:'3F',students:34,type:'info'},
+ {grade:'高二',name:'211班',building:'向陽樓',floor:'3F',students:34,type:'info'},
  {grade:'高二',name:'212班',building:'向陽樓',floor:'2F',students:33,type:'reserve'},
  {grade:'高三',name:'301班',building:'勤學樓',floor:'3F',students:30,type:'info'},
  {grade:'高三',name:'302班',building:'勤學樓',floor:'3F',students:41,type:'info'},
@@ -65,21 +65,14 @@ const floorPlan={
 };
 const seatSupportPlan={
  '702班':[['701班',7]],'703班':[['701班',6]],'704班':[['706班',7]],'705班':[['706班',6]],
- '802班':[['801班',6]],'803班':[['801班',6]],'804班':[['806班',4]],'805班':[['806班',4]],
- '101班':[['102班',1],['106班',1]],'108班':[['107班',1],['109班',1]],'112班':[['110班',1],['113班',1]],
- '201班':[['202班',5],['203班',3]],'204班':[['203班',2],['206班',12]],
- '209班':[['208班',2]],'210班':[['208班',2]],'211班':[['208班',2]],'212班':[['205班',3]]
+ '802班':[['801班',6]],'803班':[['801班',6]],'804班':[['806班',4]],'805班':[['806班',4]],'902班':[['901班',4]],
+ '101班':[['102班',1],['106班',1]],'108班':[['107班',1],['109班',1]],'112班':[['110班',1],['113班',1]]
 };
 const moveSeed=[
  ['706班','705班',6],['706班','704班',7],['701班','703班',6],['701班','702班',7],
- ['801班','802班',6],['801班','803班',6],['806班','804班',4],['806班','805班',4],
- ['102班','101班',1],['106班','101班',1],['107班','108班',1],['109班','108班',1],['110班','112班',1],['113班','112班',1],
- ['202班','201班',5],['203班','201班',3],['203班','204班',2],['206班','204班',12],
- ['208班','209班',2],['208班','210班',2],['208班','211班',2],['205班','212班',3]
-].map(([from,to,count])=>({type:'classroom',from,to,count,note:'同樓層或最近班級優先'})).concat([
- {type:'outside',from:'207班',to:'',count:8,note:'貼班級標籤，移至教室外右側走廊整齊排放'},
- {type:'outside',from:'208班',to:'',count:2,note:'貼班級標籤，移至教室外右側走廊整齊排放'}
-]);
+ ['801班','802班',6],['801班','803班',6],['806班','804班',4],['806班','805班',4],['901班','902班',4],
+ ['102班','101班',1],['106班','101班',1],['107班','108班',1],['109班','108班',1],['110班','112班',1],['113班','112班',1]
+].map(([from,to,count])=>({type:'classroom',from,to,count,note:'同樓層或最近班級優先'}));
 function defaultSeats(r){
  if(r.type==='support')return Array(36).fill('');
  const need=Math.max(0,36-r.students),sources=[];
@@ -91,7 +84,22 @@ function defaultSeats(r){
 const seededRoom=r=>({...r,target:r.type==='support'||r.type==='info'?0:36,note:r.type==='support'?'桌椅支援教室，可提供其他英聽考場調度。':r.type==='info'?'班級人數資訊，非本次英聽考場。':'',seats:defaultSeats(r)});
 const initial=()=>({rooms:roomSeed.map(seededRoom),moves:moveSeed.map(m=>({...m})),updated:new Date().toISOString()});
 let state=load(),filter='all',activeRoom=null,editing=false,pendingMoveRoom=null;
-function normalize(saved){if(!saved?.rooms)return initial();roomSeed.forEach(seed=>{const room=saved.rooms.find(r=>r.name===seed.name);if(!room)saved.rooms.push(seededRoom(seed));else if(!Array.isArray(room.seats)||room.seats.every(v=>!v))room.seats=defaultSeats(seed)});saved.moves=Array.isArray(saved.moves)&&saved.moves.length?saved.moves:moveSeed.map(m=>({...m}));return saved}
+function normalize(saved){
+ if(!saved?.rooms)return initial();
+ let structureChanged=false;
+ roomSeed.forEach(seed=>{
+  const room=saved.rooms.find(r=>r.name===seed.name);
+  if(!room){saved.rooms.push(seededRoom(seed));structureChanged=true;return}
+  const typeChanged=room.type!==seed.type;
+  Object.assign(room,{grade:seed.grade,building:seed.building,floor:seed.floor,students:seed.students,type:seed.type,session:seed.session||''});
+  if(typeChanged){const reset=seededRoom(seed);room.target=reset.target;room.note=reset.note;room.seats=reset.seats;structureChanged=true}
+  else if(!Array.isArray(room.seats)||room.seats.every(v=>!v))room.seats=defaultSeats(seed)
+ });
+ const valid=new Set(saved.rooms.filter(r=>r.type!=='info').map(r=>r.name));
+ const cleaned=(Array.isArray(saved.moves)?saved.moves:[]).filter(m=>valid.has(m.from)&&(m.type==='outside'||valid.has(m.to)));
+ saved.moves=structureChanged||!cleaned.length?moveSeed.map(m=>({...m})):cleaned;
+ return saved
+}
 function load(){try{return normalize(JSON.parse(localStorage.getItem(STORAGE_KEY)))}catch{return initial()}}
 function persist(message='已儲存'){state.updated=new Date().toISOString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));render();toast(message)}
 const byName=n=>state.rooms.find(r=>r.name===n);
@@ -101,10 +109,10 @@ function finalCount(r){return r.students+incoming(r.name)-outgoing(r.name)}
 function originalDelta(r){return r.students-r.target}
 function render(){renderSummary();renderMap();renderMoves()}
 function renderSummary(){const exam=state.rooms.filter(r=>r.type==='main'||r.type==='reserve'),support=state.rooms.filter(r=>r.type==='support'),main=exam.filter(r=>r.type==='main').length,reserve=exam.filter(r=>r.type==='reserve').length,desks=exam.reduce((s,r)=>s+r.students,0),need=exam.reduce((s,r)=>s+Math.max(0,r.target-r.students),0),extra=exam.reduce((s,r)=>s+Math.max(0,r.students-r.target),0),supply=support.reduce((s,r)=>s+Math.max(0,finalCount(r)-r.target),0);summary.innerHTML=[['正式考場',`${main} 間`,''],['備用考場',`${reserve} 間`,''],['考場合計',`${exam.length} 間`,'sun'],['考場桌椅',`${desks} 套`,''],['原始缺少',`${need} 套`,'pink'],['原始多出',`${extra} 套`,'mint'],['支援教室',`${support.length} 間・${supply} 套`,'support']].map(([a,b,c])=>`<article class="stat ${c}"><i>${a}</i><strong>${b}</strong></article>`).join('')}
-function roomHTML(r,slot=''){if(!r)return`<div class="room location-slot"><span>${slot}</span><small>平面位置參考</small></div>`;const isInfo=r.type==='info',show=filter==='all'||filter===r.type;if(isInfo)return`<article class="room info ${show?'':'room-filtered'}"><header><h3>${r.name}</h3><span class="badge">班級資訊</span></header><div class="info-population"><small>${r.grade}班級人數</small><strong>${r.students}<i>人</i></strong></div><div class="room-delta info">非本次英聽考場</div></article>`;const current=finalCount(r),original=originalDelta(r),isSupport=r.type==='support',featured=r.name==='109班'||r.name==='113班',sent=outgoing(r.name),available=Math.max(0,current-r.target),visible=show||(!isSupport&&filter==='shortage'&&original<0)||(!isSupport&&filter==='surplus'&&original>0),label=r.type==='reserve'?'備用':isSupport?'支援':'正式',secondLabel=isSupport||featured?'現有桌椅':'目標桌椅',secondValue=isSupport||featured?current:r.target,statusClass=isSupport?'support':original<0?'shortage':original>0?'surplus':'even',status=isSupport?(sent?`已支援 ${sent} 套・可調度 ${available} 套`:`可供調度 ${available} 套`):featured&&sent?`已支援 ${sent} 套・現有 ${current} 套`:original<0?`缺少 ${Math.abs(original)} 套`:original>0?`可支援 ${original} 套`:`剛好 ${r.target} 套`;return`<button class="room ${r.type} ${visible?'':'room-filtered'}" data-room="${r.name}"><header><h3>${r.name}</h3><span class="badge">${label}</span></header><div class="room-data"><span>班級人數<b>${r.students}人</b></span><span>${secondLabel}<b>${secondValue}套</b></span></div><div class="room-delta ${statusClass}">${status}</div></button>`}
+function roomHTML(r,slot=''){if(!r)return`<div class="room location-slot"><span>${slot}</span><small>平面位置參考</small></div>`;const isInfo=r.type==='info',show=filter==='all'||filter===r.type;if(isInfo)return`<article class="room info ${show?'':'room-filtered'}"><header><h3>${r.name}</h3><span class="badge">班級資訊</span></header><div class="info-population"><small>${r.grade}班級人數</small><strong>${r.students}<i>人</i></strong></div><div class="room-delta info">非本次英聽考場</div></article>`;const current=finalCount(r),original=originalDelta(r),isSupport=r.type==='support',featured=r.name==='109班'||r.name==='113班',sent=outgoing(r.name),available=Math.max(0,current-r.target),visible=show||(!isSupport&&filter==='shortage'&&original<0)||(!isSupport&&filter==='surplus'&&original>0),label=r.session==='第二次'?'第二次':r.type==='reserve'?'備用':isSupport?'支援':'正式',secondLabel=isSupport||featured?'現有桌椅':'目標桌椅',secondValue=isSupport||featured?current:r.target,statusClass=isSupport?'support':original<0?'shortage':original>0?'surplus':'even',status=isSupport?(sent?`已支援 ${sent} 套・可調度 ${available} 套`:`可供調度 ${available} 套`):featured&&sent?`已支援 ${sent} 套・現有 ${current} 套`:original<0?`缺少 ${Math.abs(original)} 套`:original>0?`可支援 ${original} 套`:`剛好 ${r.target} 套`;return`<button class="room ${r.type} ${visible?'':'room-filtered'}" data-room="${r.name}"><header><h3>${r.name}</h3><span class="badge">${label}</span></header><div class="room-data"><span>班級人數<b>${r.students}人</b></span><span>${secondLabel}<b>${secondValue}套</b></span></div><div class="room-delta ${statusClass}">${status}</div></button>`}
 function renderMap(){buildingMap.innerHTML=Object.entries(floorPlan).map(([building,floors])=>{const rooms=state.rooms.filter(r=>r.building===building),exam=rooms.filter(r=>r.type==='main'||r.type==='reserve').length,support=rooms.filter(r=>r.type==='support').length,info=rooms.filter(r=>r.type==='info').length,parts=[];if(exam)parts.push(`${exam} 間考場`);if(support)parts.push(`${support} 間支援教室`);if(info)parts.push(`${info} 間班級資訊`);return`<section class="building"><header><h2>🏫 ${building}${building==='立志樓'?'（國中教學大樓）':''}</h2><span>${parts.join('＋')}</span></header>${Object.entries(floors).map(([floor,names])=>`<div class="floor ${names.length>=9?'dense-floor':''}"><div class="floor-label">${floor}</div><div class="rooms">${names.map(n=>roomHTML(byName(n),n)).join('')}</div></div>`).join('')}</section>`}).join('');buildingMap.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.room))}
 function renderMoves(){if(!state.moves.length){movementList.innerHTML='<div class="movement-empty">尚未登記桌椅移動</div>';return}movementList.innerHTML=state.moves.map((m,i)=>`<div class="movement-row ${m.type==='outside'?'outside':''}"><strong>${m.from}</strong><i>→</i><strong>${m.type==='outside'?'教室外':m.to}</strong><b>${m.count} 張</b><button class="delete-move" data-delete="${i}" aria-label="刪除此移動">×</button></div>`).join('');movementList.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(!editing)return requestUnlock();state.moves.splice(+b.dataset.delete,1);persist('移動紀錄已刪除')})}
-function openRoom(name){activeRoom=byName(name);const kind=activeRoom.type==='reserve'?'備用考場':activeRoom.type==='support'?'桌椅支援教室':'正式考場',support=activeRoom.type==='support';roomTitle.textContent=`${name}｜${kind}`;roomLocation.textContent=`${activeRoom.building} · ${activeRoom.floor} · ${activeRoom.grade}`;studentCount.value=activeRoom.students;targetDesks.value=activeRoom.target;targetDesks.min=support?0:1;targetDesksLabel.textContent=support?'教室需保留桌椅':'教室目標桌椅';roomNote.value=activeRoom.note||'';setEditable();renderDialogSummary();renderRoomMoves();renderSeats();switchTab('desks');roomDialog.showModal()}
+function openRoom(name){activeRoom=byName(name);const kind=activeRoom.session==='第二次'?'第二次英聽考場':activeRoom.type==='reserve'?'備用考場':activeRoom.type==='support'?'桌椅支援教室':'正式考場',support=activeRoom.type==='support';roomTitle.textContent=`${name}｜${kind}`;roomLocation.textContent=`${activeRoom.building} · ${activeRoom.floor} · ${activeRoom.grade}`;studentCount.value=activeRoom.students;targetDesks.value=activeRoom.target;targetDesks.min=support?0:1;targetDesksLabel.textContent=support?'教室需保留桌椅':'教室目標桌椅';roomNote.value=activeRoom.note||'';setEditable();renderDialogSummary();renderRoomMoves();renderSeats();switchTab('desks');roomDialog.showModal()}
 function renderDialogSummary(){const r=activeRoom,delta=originalDelta(r),support=r.type==='support';dialogSummary.innerHTML=(support?[['班級人數',`${r.students}人`],['現有桌椅',`${r.students}套`],['保留桌椅',`${r.target}套`],['可供調度',`${Math.max(0,finalCount(r)-r.target)}套`]]:[['班級人數',`${r.students}人`],['預設桌椅',`${r.target}套`],['原始差額',delta<0?`缺${-delta}套`:delta>0?`多${delta}套`:'剛好'],['調度後',`${finalCount(r)}套`]]).map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('')}
 function renderRoomMoves(){const list=state.moves.map((m,i)=>({...m,i})).filter(m=>m.from===activeRoom.name||m.to===activeRoom.name);roomMoves.innerHTML=list.length?list.map(m=>`<div class="mini-move ${m.type==='outside'?'outside':''}"><strong>${m.from}</strong><i>→</i><strong>${m.type==='outside'?'教室外':m.to}</strong><b>${m.count}張</b><button type="button" class="delete-move" data-mini-delete="${m.i}" ${editing?'':'disabled'}>×</button></div>`).join(''):'<div class="movement-empty">這間教室尚無移動紀錄</div>';roomMoves.querySelectorAll('[data-mini-delete]').forEach(b=>b.onclick=()=>{state.moves.splice(+b.dataset.miniDelete,1);renderRoomMoves();renderDialogSummary()})}
 function renderSeats(){activeRoom.seats=Array.from({length:36},(_,i)=>activeRoom.seats?.[i]||'');if(activeRoom.type==='support'){seatGrid.innerHTML='<div class="support-seat-message">📦 本教室為桌椅支援教室，不配置英聽 6×6 考場座位。</div>';return}seatGrid.innerHTML=activeRoom.seats.map((v,i)=>{const own=v===activeRoom.name,borrowed=v&&!own;return`<label class="seat ${own?'own':borrowed?'borrowed':''}"><b>🪑 ${i+1}</b><input data-seat="${i}" value="${escapeHTML(v)}" placeholder="班級名稱" ${editing?'':'disabled'}></label>`}).join('')}
