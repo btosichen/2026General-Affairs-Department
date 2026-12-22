@@ -10,7 +10,7 @@ const roomSeed=[
  {grade:'國八',name:'801班',building:'立志樓',floor:'3F',students:21,type:'support'},
  {grade:'國八',name:'802班',building:'立志樓',floor:'3F',students:30,type:'main'},
  {grade:'國八',name:'803班',building:'立志樓',floor:'3F',students:30,type:'main'},
- {grade:'國八',name:'804班',building:'立志樓',floor:'3F',students:32,type:'main'},
+ {grade:'國八',name:'804班',building:'立志樓',floor:'3F',students:32,type:'info'},
  {grade:'國八',name:'805班',building:'立志樓',floor:'3F',students:32,type:'info'},
  {grade:'國八',name:'806班',building:'立志樓',floor:'3F',students:33,type:'info'},
  {grade:'國九',name:'901班',building:'立志樓',floor:'2F',students:24,type:'reserve'},
@@ -44,12 +44,13 @@ const roomSeed=[
  {grade:'高二',name:'210班',building:'向陽樓',floor:'3F',students:34,type:'main'},
  {grade:'高二',name:'211班',building:'向陽樓',floor:'3F',students:34,type:'support'},
  {grade:'高二',name:'212班',building:'向陽樓',floor:'2F',students:33,type:'main'},
+ {grade:'高二',name:'213班',building:'勤學樓',floor:'2F',students:18,type:'support'},
  {grade:'高三',name:'301班',building:'勤學樓',floor:'3F',students:30,type:'main'},
  {grade:'高三',name:'302班',building:'勤學樓',floor:'3F',students:41,type:'main'},
  {grade:'高三',name:'303班',building:'勤學樓',floor:'2F',students:41,type:'main'},
  {grade:'高三',name:'304班',building:'勤學樓',floor:'3F',students:38,type:'main'},
  {grade:'高三',name:'305班',building:'勤學樓',floor:'2F',students:27,type:'main'},
- {grade:'高三',name:'306班',building:'向陽樓',floor:'1F',students:26,type:'main'},
+ {grade:'高三',name:'306班',building:'向陽樓',floor:'1F',students:26,type:'info'},
  {grade:'高三',name:'307班',building:'勤學樓',floor:'3F',students:28,type:'main'},
  {grade:'高三',name:'308班',building:'勤學樓',floor:'4F',students:31,type:'main'},
  {grade:'高三',name:'309班',building:'勤學樓',floor:'4F',students:30,type:'main'},
@@ -64,16 +65,16 @@ const floorPlan={
  '勤學樓':{'4F':['308班','309班','310班','311班','312班'],'3F':['301班','302班','304班','307班','313班'],'2F':['305班','303班','213班','家政1','社團教室']}
 };
 const seatSupportPlan={
- '702班':[['701班',7]],'703班':[['701班',6]],'802班':[['801班',6]],'803班':[['801班',6]],'804班':[['801班',4]],
+ '702班':[['701班',7]],'703班':[['701班',6]],'802班':[['801班',6]],'803班':[['801班',6]],
  '901班':[['904班',12]],'902班':[['904班',4]],'903班':[['904班',5]],'101班':[['106班',2]],'108班':[['113班',2]],'112班':[['113班',2]],
  '201班':[['206班',8]],'204班':[['206班',14]],'205班':[['211班',11]],'209班':[['211班',2]],'210班':[['211班',2]],'212班':[['211班',3]],
- '301班':[['313班',6]],'305班':[['312班',1],['313班',8]],'306班':[['211班',10]],'307班':[['313班',8]],'308班':[['312班',5]],'309班':[['312班',6]]
+ '301班':[['313班',6]],'305班':[['213班',9]],'307班':[['313班',8]],'308班':[['312班',5]],'309班':[['312班',6]]
 };
 const moveSeed=[
- ['701班','702班',7],['701班','703班',6],['801班','802班',6],['801班','803班',6],['801班','804班',4],
+ ['701班','702班',7],['701班','703班',6],['801班','802班',6],['801班','803班',6],
  ['904班','901班',12],['904班','902班',4],['904班','903班',5],['106班','101班',2],['113班','108班',2],['113班','112班',2],
  ['206班','201班',8],['206班','204班',14],['211班','205班',11],['211班','209班',2],['211班','210班',2],['211班','212班',3],
- ['313班','301班',6],['312班','305班',1],['313班','305班',8],['211班','306班',10],['313班','307班',8],['312班','308班',5],['312班','309班',6]
+ ['313班','301班',6],['213班','305班',9],['313班','307班',8],['312班','308班',5],['312班','309班',6]
 ].map(([from,to,count])=>({type:'classroom',from,to,count,note:'同樓層或最近班級優先'}));
 function defaultSeats(r){
  if(r.type==='support')return Array(36).fill('');
